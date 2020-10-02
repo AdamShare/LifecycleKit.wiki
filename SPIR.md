@@ -1,5 +1,3 @@
-
-# SPIR
 ### *Scoped Presenter Interactor Router*
 
 App architecture utilizing `Lifecycle` to create a scoped business logic tree independent of the view hierarchy.
