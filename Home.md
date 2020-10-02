@@ -7,5 +7,8 @@ Complemented by [Needle](https://github.com/uber/needle), a compile-time safe Sw
 
 ## Overview
 
+[Lifecycle](https://github.com/ashare80/LifecycleKit/wiki/Lifecycle) provides protocols and implementations that can be used to facilitate building safe and scalable application architecture.
+
+[SPIR](https://github.com/ashare80/LifecycleKit/wiki/SPIR) is an app architecture utilizing Lifecycle to create a scoped business logic tree independent of the view hierarchy.
 
 
