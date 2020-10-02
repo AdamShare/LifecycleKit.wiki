@@ -1,0 +1,18 @@
+
+# SPIR
+### *Scoped Presenter Interactor Router*
+
+App architecture utilizing `Lifecycle` to create a scoped business logic tree independent of the view hierarchy.
+
+| | |
+|-|-|
+| **Presenter** | `ViewLifecycleOwner` that provides a `View` to the parent scope and can be referenced as an `ObservableObject` by the returned view. |
+| **Interactor** | `LifecycleOwner` that contains business logic and optionally a strong reference to a Router and Presenter. |
+| **Router** | `LifecycleDependent` that encapsulates and generalizes routing logic between scopes. |
+
+## What are the main difference between SPIR and RIBs?
+
+- `Router` is optional because the `ScopeLifecycle` is owned by the `Interactor` which manages both lifecycle state and attaching child scopes. 
+- `Router` does not have a circular reference to `Interactor` and instead instaniates with the shared `ScopeLifecycle` instance.
+- `Worker` is no longer needed since an `Interactor` can encapsulate business logic as a child of another `Interactor`.
+- `Builder` classes are provided as a convenience for type erasure without requiring subclassing.
