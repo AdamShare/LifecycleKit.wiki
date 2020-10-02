@@ -1,3 +1,6 @@
+Lifecycle provides protocols and implementations that can be used to facilitate building safe and scalable application architecture.
+
+## Types
 ### `LifecycleState`
 
 | | |
