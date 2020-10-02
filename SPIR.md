@@ -14,4 +14,3 @@ App architecture utilizing `Lifecycle` to create a scoped business logic tree in
 - `Router` does not have a circular reference to `Interactor` and instead instaniates with the shared `ScopeLifecycle` instance.
 - `Worker` is no longer needed since an `Interactor` can encapsulate business logic as a child of another `Interactor`.
 - `Builder` classes are provided as a convenience for type erasure without requiring subclassing.
-- `Component` and `Dependency` are no longer included and in favor of utilizing [Needle](https://github.com/uber/needle)
