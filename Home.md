@@ -7,4 +7,5 @@ Complemented by [Needle](https://github.com/uber/needle), a compile-time safe Sw
 
 ## Overview
 
-LifecycleKit provides protocols and implementations that can be used to facilitate building safe and scalable application architecture.
+
+
