@@ -12,15 +12,14 @@ Lifecycle provides protocols and implementations that can be used to facilitate 
 | | |
 
 ### `LifecyclePublisher`
-#
 
 Todo: description
 
 **Conforming Types**
-`LifecycleOwner`
-`LifecycleDependent`
-`ScopeLifecycle`
-`ViewLifecycle`
+- `LifecycleOwner`
+- `LifecycleDependent`
+- `ScopeLifecycle`
+- `ViewLifecycle`
 
 ## Scope
 ### `ScopeLifecycle`
