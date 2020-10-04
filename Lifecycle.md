@@ -17,12 +17,10 @@ Lifecycle provides protocols and implementations that can be used to facilitate 
 Todo: description
 
 **Conforming Types**
-```swift
-LifecycleOwner
-LifecycleDependent
-ScopeLifecycle
-ViewLifecycle
-```
+`LifecycleOwner`
+`LifecycleDependent`
+`ScopeLifecycle`
+`ViewLifecycle`
 
 ## Scope
 ### `ScopeLifecycle`
