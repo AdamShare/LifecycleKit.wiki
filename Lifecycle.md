@@ -17,7 +17,7 @@ Lifecycle provides protocols and implementations that can be used to facilitate 
 Todo: description
 
 **Conforming Types**
-```
+```swift
 LifecycleOwner
 LifecycleDependent
 ScopeLifecycle
@@ -37,7 +37,7 @@ Todo: description
 
 Todo: description
 
-```
+```swift
 class MyLifecycleOwner: LifecycleOwner {
     let scopeLifecycle: ScopeLifecycle = ScopeLifecycle()
 }
@@ -46,7 +46,7 @@ class MyLifecycleOwner: LifecycleOwner {
 ### `LifecycleSubscriber`
 
 Todo: description
-```
+```swift
 class MyLifecycleSubscriber: LifecycleSubscriber {
     init(scopeLifecycle: ScopeLifecycle) {
         subscribe(to: scopeLifecycle)
@@ -71,7 +71,7 @@ class MyLifecycleSubscriber: LifecycleSubscriber {
 
 Todo: description
 
-```
+```swift
 class MyParentLifecycleOwner: LifecycleOwner, LifecycleOwnerRouting {
     let scopeLifecycle: ScopeLifecycle = ScopeLifecycle()
     let childLifecycleOwner: LifecycleOwner
@@ -96,7 +96,7 @@ class MyParentLifecycleOwner: LifecycleOwner, LifecycleOwnerRouting {
 
 Todo: description
 
-```
+```swift
 class MyLifecycleDependent: LifecycleDependent {
     weak var scopeLifecycle: ScopeLifecycle?
 }
@@ -104,7 +104,7 @@ class MyLifecycleDependent: LifecycleDependent {
 
 Todo: description
 
-```
+```swift
 class MyParentLifecycleDependent: LifecycleDependent, LifecycleOwnerRouting {
     weak var scopeLifecycle: ScopeLifecycle?
 
@@ -132,7 +132,7 @@ class MyParentLifecycleDependent: LifecycleDependent, LifecycleOwnerRouting {
 
 Todo: description
 
-```
+```swift
 class AutoCancelLifecycleSubscriber: MyLifecycleSubscriber {
     
     private let textStream: RelayPublisher<String>
@@ -172,7 +172,7 @@ Todo: description
 
 Todo: description
 
-```
+```swift
 import SwiftUI
 
 class MyViewLifecycleOwner: ViewLifecycleOwner {
@@ -191,7 +191,7 @@ class MyViewLifecycleOwner: ViewLifecycleOwner {
 
 Todo: description
 
-```
+```swift
 class MyViewLifecycleSubscriber: ViewLifecycleSubscriber {
     init(viewLifecycle: ViewLifecycle) {
         subscribe(to: viewLifecycle)
@@ -217,22 +217,34 @@ class MyViewLifecycleSubscriber: ViewLifecycleSubscriber {
 
 Todo: description
 
-```
+```swift
 import Lifecycle
 import SwiftUI
 
-class LifecycleViewController: LifecycleOwner,
-                               LifecycleSubscriber, 
-                               LifecycleOwnerRouting, 
-                               ViewLifecycleOwner, 
-                               ViewLifecycleSubscriber {
+protocol LifecycleViewController:
+    LifecycleOwner,
+    LifecycleSubscriber,
+    LifecycleOwnerRouting,
+    ViewLifecycleOwner,
+    ViewLifecycleSubscriber,
+    ObservableObject
+{
+    var view: AnyView { get }
+}
 
-    var view: some View {
-        tracked {
-            Text("Hello World")
-        }
-    }
+extension LifecycleViewController {
+    func didLoad(_ lifecyclePublisher: LifecyclePublisher) {}
+    func didBecomeActive(_ lifecyclePublisher: LifecyclePublisher) {}
+    func didBecomeInactive(_ lifecyclePublisher: LifecyclePublisher) {}
+    func viewDidLoad() {}
+    func viewDidAppear() {}
+    func viewDidDisappear() {}
+}
 
+class MyViewController: LifecycleViewController {
+
+    @Published var text: String = "Hello World"
+    
     let scopeLifecycle: ScopeLifecycle = ScopeLifecycle()
     let viewLifecycle: ViewLifecycle = ViewLifecycle()
 
@@ -241,12 +253,19 @@ class LifecycleViewController: LifecycleOwner,
         subscribe(to: viewLifecycle)
     }
 
-    func didLoad(_ lifecyclePublisher: LifecyclePublisher) {}
-    func didBecomeActive(_ lifecyclePublisher: LifecyclePublisher) {}
-    func didBecomeInactive(_ lifecyclePublisher: LifecyclePublisher) {}
-    func viewDidLoad() {}
-    func viewDidAppear() {}
-    func viewDidDisappear() {}
+    var view: AnyView {
+        AnyView(tracked {
+            ContentView(viewController: self)
+        })
+    }
+}
+
+struct ContentView: View {
+    @ObservedObject var viewController: MyViewController
+
+    var body: some View {
+        Text(viewController.text)
+    }
 }
 ```
 
@@ -255,7 +274,7 @@ class LifecycleViewController: LifecycleOwner,
 
 Todo: description
 
-```
+```swift
 class SceneDelegate: UIResponder, UIWindowSceneDelegate, RootLifecycle {
 
     let root: LifecycleViewController = LifecycleViewController()
@@ -281,5 +300,4 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate, RootLifecycle {
         self.window = window
     }
 }
-
 ```
