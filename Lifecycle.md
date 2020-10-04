@@ -240,7 +240,7 @@ extension LifecycleViewController {
 
 class MyViewController: LifecycleViewController {
 
-    @Published var text: String = "Hello World"
+    @Published var text: String = ""
     
     let scopeLifecycle: ScopeLifecycle = ScopeLifecycle()
     let viewLifecycle: ViewLifecycle = ViewLifecycle()
@@ -254,6 +254,10 @@ class MyViewController: LifecycleViewController {
         AnyView(tracked {
             ContentView(viewController: self)
         })
+    }
+    
+    func didBecomeActive(_ lifecyclePublisher: LifecyclePublisher) {
+        text = "Lifecycle is active."
     }
 }
 
