@@ -11,7 +11,7 @@ App architecture utilizing [`Lifecycle`](https://github.com/ashare80/LifecycleKi
 ## What are the main difference between SPIR and RIBs?
 
 - `Router` is optional because the `ScopeLifecycle` is owned by the `Interactor` which manages both lifecycle state and attaching child scopes. 
-- `Router` does not have a circular reference to `Interactor` and instead instantiates with the shared `ScopeLifecycle` instance.
+- `Router` does not have a circular reference to an `Interactor` and instead instantiates with the shared `ScopeLifecycle` as a `LifecycleDependent` enabling it to also conform to `LifecycleOwnerRouting`.
 - `Worker` is no longer needed since an `Interactor` can encapsulate business logic as a child of another `Interactor`.
 - `Presenter` `Interactor` and `Router` logic can live in one `PresentableInteractor` to start and refactor as you scale up.
 - `Builder` classes are provided as a convenience for type erasure without requiring subclassing keeping leaf scopes lightweight.
