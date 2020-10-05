@@ -259,17 +259,16 @@ class MyViewController: LifecycleViewController {
     func didBecomeActive(_ lifecyclePublisher: LifecyclePublisher) {
         text = "Lifecycle is active."
     }
-}
 
-struct ContentView: View {
-    @ObservedObject var viewController: MyViewController
+    struct ContentView: View {
+        @ObservedObject var viewController: MyViewController
 
-    var body: some View {
-        Text(viewController.text)
+        var body: some View {
+            Text(viewController.text)
+        }
     }
 }
 ```
-
 
 ### `RootLifecycle`
 
